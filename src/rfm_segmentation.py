@@ -16,7 +16,7 @@ def compute_rfm_segments(df: pd.DataFrame, reference_date=None) -> tuple[pd.Data
         Profit=("gross_profit", "sum")
     ).reset_index()
 
-    rfm["R_Score"] = pd.qcut(rfm["Recency"], q=5, labels=[5, 4, 3, 2, 1]).astype(int)
+    rfm["R_Score"] = pd.qcut(rfm["Recency"],q=5,labels=[5,4,3,2,1]).astype(int)
     rfm["F_Score"] = pd.qcut(rfm["Frequency"].rank(method="first"), q=5, labels=[1, 2, 3, 4, 5]).astype(int)
     rfm["M_Score"] = pd.qcut(rfm["Monetary"], q=5, labels=[1, 2, 3, 4, 5]).astype(int)
 
