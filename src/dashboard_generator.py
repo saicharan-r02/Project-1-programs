@@ -10,9 +10,6 @@ REPORTS_DIR=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 CHARTS_DIR=os.path.join(REPORTS_DIR,"charts")
 
 def generate_visual_charts(df,rfm_summary,retention_matrix,affinity_matrix):
-    """
-    Generates high-resolution analytics figures.
-    """
     os.makedirs(CHARTS_DIR,exist_ok=True)
     sns.set_theme(style="whitegrid",palette="muted")
     plt.rcParams.update({"font.sans-serif":"Arial","figure.dpi":300})
@@ -325,6 +322,5 @@ def generate_executive_html_dashboard(kpis: dict, rfm_summary: pd.DataFrame, sc_
 """
     with open(report_file,"w",encoding="utf-8") as f:
         f.write(html)
-
     print(f"[OK] Interactive Executive Dashboard compiled at: {report_file}")
     return report_file
